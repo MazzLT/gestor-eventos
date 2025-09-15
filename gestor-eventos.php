@@ -23,7 +23,7 @@ add_action( 'plugins_loaded', function () {
 /** CPT antes do flush na ativação */
 require_once GE_PATH . 'includes/cpt.php';
 
-/** Ativação/desativação: flush simples (suficiente para o desafio) */
+/** Ativação/desativação: flush simples */
 register_activation_hook( GE_FILE, function () {
 	ge_register_cpt();
 	flush_rewrite_rules();
@@ -32,7 +32,6 @@ register_deactivation_hook( GE_FILE, function () {
 	flush_rewrite_rules();
 } );
 
-/** Restantes includes */
 add_action( 'plugins_loaded', function () {
 	foreach ( [
 		'includes/acf-fields.php',
